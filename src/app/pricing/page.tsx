@@ -8,33 +8,21 @@ import { bookHref } from '@/site.config';
 export const metadata = pageMetadata(
   '/pricing',
   'Pricing',
-  'Tendao costs from $3 per pupil, per term. See what the price covers and what to ask about in your school’s quote.'
+  'Every school gets a written quote. See what the price covers and what to ask about in yours.'
 );
 
 export default function PricingPage() {
   return (
     <PageShell>
       <section className="bg-khaki-soft py-16 sm:py-24">
-        <div className="mx-auto grid max-w-page items-center gap-10 px-4 sm:px-6 lg:grid-cols-[auto_1fr] lg:gap-20">
-          <p className="font-display text-ink">
-            <span className="block text-xl font-bold text-khaki-deep">
-              From as little as
-            </span>
-            <span className="block text-[6.5rem] font-extrabold tabular-nums leading-none tracking-[-0.03em] sm:text-[8.5rem]">
-              $3
-            </span>
-            <span className="mt-2 block text-2xl font-bold">
-              per pupil, per term
-            </span>
-          </p>
+        <div className="mx-auto max-w-page px-4 sm:px-6">
           <div className="max-w-[34rem]">
             <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">
               Pricing around the school you run.
             </h1>
             <p className="mt-4 text-lg text-ink-muted">
-              You pay for the pupils you have, term by term. Larger schools get
-              a price built around them. Tell us about yours and we’ll write you
-              a quote.
+              Your price depends on the pupils you have and the features you
+              want. Tell us about your school and we’ll write you a quote.
             </p>
             <Link href={bookHref} className="btn-primary mt-8">
               Ask for a quote
@@ -50,13 +38,14 @@ export default function PricingPage() {
             homework, marks, report cards, fees and receipts, and parent access.
           </p>
           <p>
-            The AI help for teachers and pupils is included too, within the
-            daily and monthly limits that keep the price fixed.
+            The AI help for teachers and pupils is optional. If you want it,
+            your quote will say what it costs and what its limits are.
           </p>
         </Block>
 
         <Block title="What to ask about in your quote.">
           <ul className="list-disc space-y-2 pl-5">
+            <li>Whether you want the AI help, and its usage limits.</li>
             <li>How pupils are counted, and when the invoice is raised.</li>
             <li>Help with setting up and bringing in your roll.</li>
             <li>
@@ -73,11 +62,11 @@ export default function PricingPage() {
       <Faqs
         items={[
           {
-            question: 'Is $3 the price for every school?',
+            question: 'How much does Tendao cost?',
             answer: (
               <p>
-                It is where prices start. Your quote sets the price for your
-                school.
+                It depends on the size of your school and the features you want,
+                so we quote each school in writing.
               </p>
             ),
           },
@@ -85,8 +74,8 @@ export default function PricingPage() {
             question: 'Is the AI extra?',
             answer: (
               <p>
-                No. It is part of the per-pupil price, with usage limits. It
-                stays off until your school switches it on.
+                It is optional, and your quote will show it separately. It stays
+                off until your school switches it on.
               </p>
             ),
           },

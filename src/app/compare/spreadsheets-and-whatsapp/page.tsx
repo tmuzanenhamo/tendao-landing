@@ -48,7 +48,7 @@ const rows = [
   {
     task: 'Cost',
     before: 'Already paid for, plus the staff time it takes.',
-    tendao: 'From $3 per pupil, per term.',
+    tendao: 'A written quote, based on your pupils and the features you want.',
   },
 ];
 

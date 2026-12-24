@@ -41,14 +41,13 @@ export default function Hero() {
             </a>
           </div>
           <p className="mt-5 text-ink-muted">
-            From as little as{' '}
+            Priced for the size of your school.{' '}
             <Link
               href="/pricing"
               className="font-semibold text-ink underline decoration-khaki decoration-2 underline-offset-4 hover:decoration-blazer"
             >
-              $3 per pupil, per term
+              How pricing works
             </Link>
-            .
           </p>
         </div>
       </div>

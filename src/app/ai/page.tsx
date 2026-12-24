@@ -148,10 +148,10 @@ export default function AiPage() {
           <p>Primary and ECD pupils do not get a tutor.</p>
         </Block>
 
-        <Block title="Limits that keep the cost fixed.">
+        <Block title="Limits that keep the cost under control.">
           <p>
-            The AI help is part of the per-pupil price. To keep it that way,
-            each school has a monthly limit and each person a daily one, with a
+            The AI help is optional, and your quote will say what it costs. Each
+            school has a monthly limit and each person a daily one, with a
             smaller one for pupils. An administrator can see how much the school
             has used this month.
           </p>
