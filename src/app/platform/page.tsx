@@ -79,6 +79,17 @@ export default function PlatformPage() {
           </p>
         </Block>
 
+        <Block title="January in one step.">
+          <p>
+            Tendao prepares the move up, you check it, and everybody goes up a
+            year. Hold a pupil back or change a class before you apply it.
+          </p>
+          <p>
+            Last year’s classes and marks stay as they were, and leavers can
+            still read their records for a year.
+          </p>
+        </Block>
+
         <Block title="Set work, and see what comes back.">
           <p>
             Write the questions, attach worksheets, slides or a short video, and

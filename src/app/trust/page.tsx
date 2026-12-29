@@ -55,6 +55,10 @@ export default function TrustPage() {
             passwords lock the account. A password reset code lasts thirty
             minutes.
           </p>
+          <p>
+            Staff can add a second step to their sign-in, a code from their
+            phone, and a school can require it for the head and the bursar.
+          </p>
         </Block>
 
         <Block title="A record of who changed what.">

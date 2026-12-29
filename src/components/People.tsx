@@ -21,7 +21,7 @@ const people: Person[] = [
     points: [
       'Ask for any figure about the school in plain words, if the AI is switched on.',
       'Find the pupils who are falling behind, and record what the school did about each one.',
-      'Follow each applicant from first enquiry to first day.',
+      'Move the whole school up a year in one step, and check it first.',
     ],
   },
   {

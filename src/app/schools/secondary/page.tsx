@@ -76,6 +76,18 @@ export default function SecondaryPage() {
           </p>
         </Block>
 
+        <Block title="January in one step.">
+          <p>
+            Tendao prepares the move up, you check it, and each form goes up a
+            year. Hold a pupil back or change a class before you apply it.
+          </p>
+          <p>
+            If your school sorts pupils into Form 3 classes by their results,
+            you place them before the move. Last year’s classes and marks stay
+            as they were, and leavers can still read their records for a year.
+          </p>
+        </Block>
+
         <Block title="Pass rates by subject and paper.">
           <p>
             Compare two sets of the same subject, find the pupils who are
