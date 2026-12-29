@@ -39,12 +39,17 @@ export default function PlatformMap({ short = false }: { short?: boolean }) {
         ))}
       </div>
       <p aria-live="polite" className="sr-only">
-        {role && `${count} parts are for: ${role}. The others are marked.`}
+        {role && `${count} parts are for: ${role}. `}
       </p>
 
       <div className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {platformMap.map((group) => (
-          <section key={group.group}>
+          <section
+            key={group.group}
+            // On a phone the parts that are not theirs are left out: dimmed,
+            // they would only push the lit ones off the screen.
+            className={group.boxes.some(lit) ? '' : 'hidden sm:block'}
+          >
             <h3 className="border-b-2 border-ink/80 pb-2 font-display text-lg font-bold">
               {group.group}
             </h3>
@@ -79,7 +84,7 @@ export default function PlatformMap({ short = false }: { short?: boolean }) {
                     ? role
                       ? 'border-blazer bg-blazer-soft'
                       : 'border-ink/15 bg-white'
-                    : 'border-transparent bg-transparent text-ink-muted'
+                    : 'hidden border-transparent bg-transparent text-ink-muted sm:block'
                 }`;
                 return (
                   <li key={box.name} className={look}>
