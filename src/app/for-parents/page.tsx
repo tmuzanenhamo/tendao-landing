@@ -55,6 +55,16 @@ export default function ParentsPage() {
           </p>
         </Block>
 
+        <Block
+          title="If your child boards."
+          more={{ href: '/platform/boarding', label: 'Boarding' }}
+        >
+          <p>
+            Ask for weekend leave from your phone, say who will collect them,
+            and hear when they have left and when they are back.
+          </p>
+        </Block>
+
         <Block title="Hear from the school.">
           <p>
             Announcements and messages from the school wait for you in Tendao.

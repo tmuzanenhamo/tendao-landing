@@ -1,3 +1,4 @@
+import PlatformMap from '@/components/PlatformMap';
 import AppPanel, { Chip, Row } from '@/components/fragments/AppPanel';
 import Block, { Blocks } from '@/components/page/Block';
 import PageHero from '@/components/page/PageHero';
@@ -7,7 +8,7 @@ import { pageMetadata } from '@/lib/page-metadata';
 export const metadata = pageMetadata(
   '/platform',
   'School management platform',
-  'Attendance, homework, marks, report cards, fees and parent access for Zimbabwean primary and secondary schools, all from the same pupil records.'
+  'Attendance, homework, marks, report cards, fees, boarding, admissions and parent access for Zimbabwean primary and secondary schools, all from the same pupil records.'
 );
 
 export default function PlatformPage() {
@@ -20,6 +21,19 @@ export default function PlatformPage() {
           know who they are.
         </p>
       </PageHero>
+
+      <section id="map" className="scroll-mt-8 pt-16 sm:pt-20">
+        <div className="mx-auto max-w-page px-4 sm:px-6">
+          <h2 className="font-display text-3xl font-bold leading-tight sm:text-4xl">
+            Everything it covers. Find your part.
+          </h2>
+          <p className="mb-8 mt-3 max-w-prose text-ink-muted">
+            Choose who you are to see what you would use, and open a box to read
+            what it does.
+          </p>
+          <PlatformMap />
+        </div>
+      </section>
 
       <Blocks>
         <Block title="Start with your roll.">
@@ -98,12 +112,36 @@ export default function PlatformPage() {
 
         <Block
           title="The bursar’s records, connected to the pupil."
-          more={{ href: '/platform/fees', label: 'Fees and receipts' }}
+          more={{ href: '/platform/fees', label: 'Fees and money' }}
         >
           <p>
             Set fees for each year group and term, raise the invoices in one go,
             record payments and print receipts. Every balance is worked out from
             the payments themselves.
+          </p>
+          <p>
+            Bill sponsors their share, and keep what the school spends in the
+            same place as what it collects.
+          </p>
+        </Block>
+
+        <Block
+          title="A boarding school’s other half."
+          more={{ href: '/platform/boarding', label: 'Boarding' }}
+        >
+          <p>
+            Houses, morning and evening roll call, weekend leave, the sick bay
+            and the duty roster, for schools with boarders.
+          </p>
+        </Block>
+
+        <Block
+          title="Applicants, before they are pupils."
+          more={{ href: '/platform/admissions', label: 'Admissions' }}
+        >
+          <p>
+            Follow each child from first enquiry to first day, see the places
+            left in each year, and enrol without typing it all again.
           </p>
         </Block>
 

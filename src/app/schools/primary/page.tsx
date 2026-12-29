@@ -84,11 +84,21 @@ export default function PrimaryPage() {
 
         <Block
           title="Fees, receipts and balances."
-          more={{ href: '/platform/fees', label: 'Fees and receipts' }}
+          more={{ href: '/platform/fees', label: 'Fees and money' }}
         >
           <p>
             Fees for each grade and term, invoices in one go, a receipt for
             every payment, and a statement parents can check themselves.
+          </p>
+        </Block>
+        <Block
+          title="Boarders and new applicants."
+          more={{ href: '/platform/boarding', label: 'Boarding' }}
+        >
+          <p>
+            If you have boarders, run the houses, roll call and weekend leave
+            here too. New applicants are followed from first enquiry to first
+            day.
           </p>
         </Block>
       </Blocks>

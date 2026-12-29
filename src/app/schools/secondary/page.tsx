@@ -85,7 +85,7 @@ export default function SecondaryPage() {
 
         <Block
           title="A tutor for every subject they take."
-          more={{ href: '/ai', label: 'How the tutors work' }}
+          more={{ href: '/for-pupils', label: 'Tendao for pupils' }}
         >
           <p>
             When the school switches the AI on, each teaching group gets a tutor
@@ -95,6 +95,16 @@ export default function SecondaryPage() {
           <p>
             The group’s teacher and the school’s administrators can read every
             conversation, and pupils are told so.
+          </p>
+        </Block>
+        <Block
+          title="Boarders and new applicants."
+          more={{ href: '/platform/boarding', label: 'Boarding' }}
+        >
+          <p>
+            If you have boarders, run the houses, roll call and weekend leave
+            here too. New applicants are followed from first enquiry to first
+            day.
           </p>
         </Block>
       </Blocks>

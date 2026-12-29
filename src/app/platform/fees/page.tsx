@@ -7,8 +7,8 @@ import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata = pageMetadata(
   '/platform/fees',
-  'Fees, receipts and balances',
-  'Fee structures, invoices, recorded payments, receipts and balances for Zimbabwean schools, with collections and overdue lists for the bursar.'
+  'Fees, sponsors and spending',
+  'Invoices, receipts, balances, sponsors, expenses, petty cash and a budget for Zimbabwean schools, with collections and overdue lists for the bursar.'
 );
 
 export default function FeesPage() {
@@ -60,8 +60,49 @@ export default function FeesPage() {
 
         <Block title="Print the receipt there and then.">
           <p>
-            Every payment gets a numbered receipt you can print from the
-            browser. Parents and pupils can print their own receipts too.
+            Every payment gets a numbered receipt, with your school’s crest on
+            it. Parents and pupils can print their own receipts too. Invoices
+            carry the crest and how to pay.
+          </p>
+        </Block>
+
+        <Block
+          title="Sponsors pay their part. Families see theirs."
+          visual={
+            <AppPanel title="Term 3 fees" meta="Example">
+              <Row label="Tuition and levies" value="$170.00" />
+              <Row label="Sponsor, 60%" value="$102.00" />
+              <Row label="Family" value="$68.00" strong />
+            </AppPanel>
+          }
+        >
+          <p>
+            A church, a company or an uncle can cover all the fees, a
+            percentage, a fixed amount or only the fees you name. The sponsor is
+            billed their share and the family the rest.
+          </p>
+          <p>
+            One sponsor’s payment can be shared across every pupil they support.
+          </p>
+        </Block>
+
+        <Block
+          title="What the school spends, beside what it collects."
+          visual={
+            <AppPanel title="Term 3 budget" meta="Example">
+              <Row label="Maintenance" value="$840 of $1,000" />
+              <Row label="Stationery" value="$315 of $300" />
+              <Row label="Petty cash counted" value="$42.50" />
+            </AppPanel>
+          }
+        >
+          <p>
+            Record expenses with a photo of the slip, keep track of suppliers
+            and the bills you owe them, and count the petty cash tin.
+          </p>
+          <p>
+            Set a budget for each term, and see income against expenditure when
+            the board asks.
           </p>
         </Block>
 
@@ -99,6 +140,16 @@ export default function FeesPage() {
               <p>
                 No. Parents pay the school the way they do now, and the bursar
                 records the payment in Tendao.
+              </p>
+            ),
+          },
+          {
+            question: 'Does it replace our accounting package?',
+            answer: (
+              <p>
+                No. It records what the school collects, spends and owes. It
+                does not do payroll, bank reconciliation or your statutory
+                accounts.
               </p>
             ),
           },
