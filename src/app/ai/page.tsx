@@ -1,4 +1,5 @@
 import AppPanel, { Chip } from '@/components/fragments/AppPanel';
+import Bubble from '@/components/fragments/Bubble';
 import Block, { Blocks } from '@/components/page/Block';
 import Faqs from '@/components/page/Faqs';
 import PageHero from '@/components/page/PageHero';
@@ -10,29 +11,6 @@ export const metadata = pageMetadata(
   'AI help for teachers and pupils',
   'Ask Tendao about your classes, draft assignments, get suggested marks, and give Form 1 to Upper 6 pupils a tutor for each subject, with teachers in charge.'
 );
-
-function Bubble({
-  who,
-  asking,
-  children,
-}: {
-  who: string;
-  asking: boolean;
-  children: string;
-}) {
-  return (
-    <p
-      className={
-        asking
-          ? 'ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-sky-700 px-3 py-2 text-white'
-          : 'w-fit max-w-[85%] rounded-2xl rounded-bl-sm bg-gray-100 px-3 py-2'
-      }
-    >
-      <span className="sr-only">{who}: </span>
-      {children}
-    </p>
-  );
-}
 
 export default function AiPage() {
   return (
@@ -71,7 +49,8 @@ export default function AiPage() {
           <p>
             Who has not handed in? Which pupils are at risk? How far behind is
             the scheme of work? What are the pass rates? Tendao answers from the
-            classes you teach, and only those.
+            classes you teach, and only those. Heads can ask the same way about
+            the whole school’s figures.
           </p>
         </Block>
 
@@ -116,13 +95,29 @@ export default function AiPage() {
         >
           <p>
             Pupils from Form 1 to Upper 6 get a tutor for each subject group
-            they are in. It knows the subject, this term’s scheme of work, the
-            topics covered so far and the teacher’s materials.
+            they are in. It knows the subject, this term’s scheme of work and
+            the topics covered so far.
           </p>
           <p>
             Pupils can type a question or send a photo of their working. The
             tutor is told to coach them through it, one step at a time, and not
-            to do their homework for them.
+            to do their homework for them.{' '}
+          </p>{' '}
+          <p>
+            {' '}
+            When the school switches it on, the tutor also explains from the
+            teacher’s own notes and textbook pages, and the teacher picks which
+            pages it uses.
+          </p>
+        </Block>
+
+        <Block
+          title="More ways to study."
+          more={{ href: '/for-pupils', label: 'Tendao for pupils' }}
+        >
+          <p>
+            Flashcards, a study plan and quizzes sit beside the tutor, and work
+            whether or not the AI is on.
           </p>
         </Block>
 
@@ -141,9 +136,9 @@ export default function AiPage() {
         <Block title="What it cannot promise.">
           <p>
             AI can be wrong. The tutor is told to flag a conversation that
-            worries it, and flagged conversations are listed first for teachers
-            to read. That is an instruction to the AI, not a guarantee: it can
-            miss things, and it does not alert anybody by itself.
+            worries it, and the teachers and administrators who can read it are
+            told there is something to look at. That is an instruction to the
+            AI, not a guarantee: it can miss things.
           </p>
           <p>Primary and ECD pupils do not get a tutor.</p>
         </Block>
@@ -166,8 +161,8 @@ export default function AiPage() {
               <p>
                 Tendao uses Claude, made by Anthropic. When the AI is switched
                 on, the question and the class information needed to answer it
-                are sent to Anthropic. The school’s settings page says so before
-                an administrator turns it on.
+                are sent to Anthropic. The school’s settings page says that it
+                leaves the school before an administrator turns it on.
               </p>
             ),
           },

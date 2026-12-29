@@ -7,7 +7,7 @@ import { site } from '@/site.config';
 export const metadata = pageMetadata(
   '/trust',
   'Your school’s data',
-  'How Tendao keeps each school’s records separate, who can see what, how sign-in works, what the activity log records, and how the AI uses school data.'
+  'How Tendao keeps each school’s records separate, who can see what, how sign-in works, what stays on a device, what the activity log records, and how the AI uses school data.'
 );
 
 export default function TrustPage() {
@@ -55,14 +55,31 @@ export default function TrustPage() {
             passwords lock the account. A password reset code lasts thirty
             minutes.
           </p>
+          <p>
+            Staff can add a second step to their sign-in, a code from their
+            phone, and a school can require it for the head and the bursar.
+          </p>
         </Block>
 
         <Block title="A record of who changed what.">
           <p>
             The activity log records sign-ins, payments and reversals, invoices,
-            mark changes, grading changes, published report cards, password
-            resets and imported people. Only the school’s administrators can
-            read it.
+            spending, petty cash counts, mark changes, grading changes,
+            published report cards, password resets, imported people and which
+            services the school has switched on. Only the school’s
+            administrators can read it.
+          </p>
+        </Block>
+
+        <Block title="What stays on a phone or computer.">
+          <p>
+            So that Tendao works without internet, a device keeps the pages its
+            owner has opened and the work waiting to be sent. Signing out clears
+            it, and so does fourteen days without using Tendao there.
+          </p>
+          <p>
+            On a shared computer, sign out when you finish. Tendao can also be
+            told to keep nothing on a device, which suits a computer lab.
           </p>
         </Block>
 

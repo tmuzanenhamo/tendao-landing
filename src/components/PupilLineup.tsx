@@ -81,6 +81,7 @@ export default function PupilLineup() {
     >
       <div className="pb-2 md:overflow-x-auto">
         <ul
+          data-dots="floor"
           className="flex items-end justify-between gap-1 border-b-2 border-ink/80 md:min-w-[46rem]"
           aria-label="Pupils from ECD to Upper 6"
         >

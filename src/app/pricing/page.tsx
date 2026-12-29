@@ -35,7 +35,8 @@ export default function PricingPage() {
         <Block title="What the price covers.">
           <p>
             Every part of Tendao for every member of your school: registers,
-            homework, marks, report cards, fees and receipts, and parent access.
+            homework, marks, report cards, fees and spending, admissions,
+            boarding, and parent access.
           </p>
           <p>
             The AI help for teachers and pupils is optional. If you want it,

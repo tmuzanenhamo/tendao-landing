@@ -21,6 +21,7 @@ export const mainNav: NavLink[] = [
   { href: '/platform', label: 'Platform' },
   { href: '/schools/primary', label: 'Primary' },
   { href: '/schools/secondary', label: 'Secondary' },
+  { href: '/for-pupils', label: 'Pupils' },
   { href: '/ai', label: 'AI help' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/getting-started', label: 'Getting started' },
@@ -31,8 +32,10 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
     heading: 'Platform',
     links: [
       { href: '/platform', label: 'Overview' },
-      { href: '/platform/fees', label: 'Fees and receipts' },
+      { href: '/platform/fees', label: 'Fees and money' },
       { href: '/platform/marks-and-reports', label: 'Marks and reports' },
+      { href: '/platform/boarding', label: 'Boarding' },
+      { href: '/platform/admissions', label: 'Admissions' },
       { href: '/ai', label: 'AI help' },
     ],
   },
@@ -41,8 +44,10 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
     links: [
       { href: '/schools/primary', label: 'Primary schools' },
       { href: '/schools/secondary', label: 'Secondary schools' },
+      { href: '/platform/boarding', label: 'Boarding schools' },
       { href: '/for-teachers', label: 'For teachers' },
       { href: '/for-parents', label: 'For parents' },
+      { href: '/for-pupils', label: 'For pupils' },
     ],
   },
   {

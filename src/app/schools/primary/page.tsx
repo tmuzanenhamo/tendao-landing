@@ -60,6 +60,18 @@ export default function PrimaryPage() {
           </p>
         </Block>
 
+        <Block title="January in one step.">
+          <p>
+            Tendao prepares the move up, you check it, and each class goes up a
+            grade while Grade 7 leaves. Hold a pupil back or change a class
+            before you apply it.
+          </p>
+          <p>
+            Last year’s classes and marks stay as they were, and leavers can
+            still read their records for a year.
+          </p>
+        </Block>
+
         <Block title="Homework that opens on time.">
           <p>
             Set work with a worksheet or a short video and choose when it opens.
@@ -84,11 +96,21 @@ export default function PrimaryPage() {
 
         <Block
           title="Fees, receipts and balances."
-          more={{ href: '/platform/fees', label: 'Fees and receipts' }}
+          more={{ href: '/platform/fees', label: 'Fees and money' }}
         >
           <p>
             Fees for each grade and term, invoices in one go, a receipt for
             every payment, and a statement parents can check themselves.
+          </p>
+        </Block>
+        <Block
+          title="Boarders and new applicants."
+          more={{ href: '/platform/boarding', label: 'Boarding' }}
+        >
+          <p>
+            If you have boarders, run the houses, roll call and weekend leave
+            here too. New applicants are followed from first enquiry to first
+            day.
           </p>
         </Block>
       </Blocks>

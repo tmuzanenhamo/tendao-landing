@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const homeTitle =
   'Tendao — school management system for Zimbabwean schools';
 export const homeDescription =
-  'Marks, fees, attendance and homework for Zimbabwean primary and secondary schools, in one place. Parents follow their child’s work and fees from their phone.';
+  'Marks, fees, attendance and homework for Zimbabwean primary and secondary schools, in one place, even when the internet drops. Parents follow along from their phone.';
 
 /** What a link shared on WhatsApp or by email shows. */
 export function sharePreview(

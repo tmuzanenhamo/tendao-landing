@@ -55,11 +55,22 @@ export default function ParentsPage() {
           </p>
         </Block>
 
+        <Block
+          title="If your child boards."
+          more={{ href: '/platform/boarding', label: 'Boarding' }}
+        >
+          <p>
+            Ask for weekend leave from your phone, say who will collect them,
+            and hear when they have left and when they are back.
+          </p>
+        </Block>
+
         <Block title="Hear from the school.">
           <p>
             Announcements and messages from the school wait for you in Tendao.
             If the school has switched it on, you also get a text by SMS or
-            WhatsApp when your child’s work is marked.
+            WhatsApp when your child’s work is marked, and by SMS when a report
+            card is ready. The text never says the mark.
           </p>
         </Block>
       </Blocks>

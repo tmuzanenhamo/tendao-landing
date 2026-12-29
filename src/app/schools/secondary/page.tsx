@@ -76,6 +76,18 @@ export default function SecondaryPage() {
           </p>
         </Block>
 
+        <Block title="January in one step.">
+          <p>
+            Tendao prepares the move up, you check it, and each form goes up a
+            year. Hold a pupil back or change a class before you apply it.
+          </p>
+          <p>
+            If your school sorts pupils into Form 3 classes by their results,
+            you place them before the move. Last year’s classes and marks stay
+            as they were, and leavers can still read their records for a year.
+          </p>
+        </Block>
+
         <Block title="Pass rates by subject and paper.">
           <p>
             Compare two sets of the same subject, find the pupils who are
@@ -85,7 +97,7 @@ export default function SecondaryPage() {
 
         <Block
           title="A tutor for every subject they take."
-          more={{ href: '/ai', label: 'How the tutors work' }}
+          more={{ href: '/for-pupils', label: 'Tendao for pupils' }}
         >
           <p>
             When the school switches the AI on, each teaching group gets a tutor
@@ -95,6 +107,16 @@ export default function SecondaryPage() {
           <p>
             The group’s teacher and the school’s administrators can read every
             conversation, and pupils are told so.
+          </p>
+        </Block>
+        <Block
+          title="Boarders and new applicants."
+          more={{ href: '/platform/boarding', label: 'Boarding' }}
+        >
+          <p>
+            If you have boarders, run the houses, roll call and weekend leave
+            here too. New applicants are followed from first enquiry to first
+            day.
           </p>
         </Block>
       </Blocks>

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import Scene from '@/components/motion/Scene';
+import { after } from '@/components/motion/timing';
 
 // One thing the page has to say: a heading and its explanation, with the
 // part of the app it is about beside it when there is one to show.
@@ -25,7 +27,7 @@ export default function Block({
     </>
   );
   const heading = (
-    <h2 className="max-w-[26ch] font-display text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">
+    <h2 className="m-rise max-w-[26ch] font-display text-3xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">
       {title}
     </h2>
   );
@@ -34,14 +36,22 @@ export default function Block({
   // heading takes the left column and the text the right, so a wide screen
   // is not half empty.
   return (
-    <section className="grid grid-cols-1 gap-x-16 gap-y-4 border-t border-ink/10 py-12 first:border-t-0 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+    <Scene
+      as="section"
+      className="grid grid-cols-1 gap-x-16 gap-y-4 border-t border-ink/10 py-12 first:border-t-0 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]"
+    >
       {visual ? (
         <>
           <div>
             {heading}
             <div className="mt-4">{body}</div>
           </div>
-          <div className="mt-4 max-w-[26rem] lg:mt-0 lg:pt-2">{visual}</div>
+          <div
+            className="m-rise mt-4 max-w-[26rem] lg:mt-0 lg:pt-2"
+            style={after(120)}
+          >
+            {visual}
+          </div>
         </>
       ) : (
         <>
@@ -49,7 +59,7 @@ export default function Block({
           <div className="lg:pt-2">{body}</div>
         </>
       )}
-    </section>
+    </Scene>
   );
 }
 
