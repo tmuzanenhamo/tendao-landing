@@ -30,16 +30,17 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex min-h-12 items-center justify-center rounded-md bg-blazer px-6 font-semibold text-white transition-colors hover:bg-blazer-deep;
+    @apply inline-flex min-h-12 items-center justify-center rounded-md bg-blazer px-6 font-semibold text-white transition hover:bg-blazer-deep active:scale-[0.97];
   }
   .btn-quiet {
     @apply inline-flex min-h-12 items-center justify-center rounded-md px-4 font-semibold text-blazer underline decoration-khaki decoration-2 underline-offset-[6px] transition-colors hover:text-blazer-deep hover:decoration-blazer;
   }
 }
 
-/* A band of badge gold passes once over the text and leaves it in ink: the
-   headline on load, and the price when it scrolls into view. Nothing else. Without background-clip support the text
-   simply stays ink. */
+/* A band of badge gold passes once over the headline as the page opens and
+   leaves it in ink. Everything else that moves is under "Scenes" below, and
+   the dots are drawn by components/hero. Without background-clip support the
+   text simply stays ink. */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .shimmer-once {
     background-image: linear-gradient(
@@ -81,6 +82,221 @@
 }
 .record-in {
   animation: record-in 350ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Moving between pages. Opacity only: a transform here would become the
+   frame that the phone menu's fixed panel is placed in. */
+.page-in {
+  animation: m-appear 260ms ease-out backwards;
+}
+
+/* Scenes. Each plays once, when `Scene` says so, and ends on what the server
+   sent. `--d` is how long a thing waits after its scene starts. */
+@property --n {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-motion='wait']
+    :is(.m-rise, .m-pop, .m-word, .m-slide-left, .m-slide-right, .m-stamp) {
+    opacity: 0;
+  }
+  [data-motion='wait'] .m-print {
+    clip-path: inset(0 0 100% 0);
+  }
+  [data-motion='play'] .m-rise {
+    animation: m-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms)
+      backwards;
+  }
+  [data-motion='play'] .m-pop {
+    animation: m-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) var(--d, 0ms)
+      backwards;
+  }
+  [data-motion='play'] .m-word {
+    animation: m-appear 80ms linear var(--d, 0ms) backwards;
+  }
+  [data-motion='play'] .m-slide-left {
+    animation: m-slide 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms)
+      backwards;
+    --from-x: -28px;
+  }
+  [data-motion='play'] .m-slide-right {
+    animation: m-slide 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms)
+      backwards;
+    --from-x: 28px;
+  }
+  [data-motion='play'] .m-stamp {
+    animation: m-stamp 380ms cubic-bezier(0.2, 0.9, 0.3, 1.1) var(--d, 0ms)
+      backwards;
+  }
+  [data-motion='play'] .m-print {
+    animation: m-print 1100ms steps(14, end) var(--d, 0ms) backwards;
+  }
+
+  .m-count {
+    position: relative;
+  }
+  [data-motion='wait'] .m-count {
+    color: transparent;
+  }
+  [data-motion='play'] .m-count {
+    animation: m-hidden-text calc(var(--d, 0ms) + 1100ms) step-end backwards;
+  }
+  [data-motion='play'] .m-count::after {
+    position: absolute;
+    inset: 0 0 auto auto;
+    color: theme('colors.gray.800');
+    counter-reset: n var(--n);
+    content: var(--before) counter(n) var(--end);
+    animation:
+      m-count 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both,
+      m-gone 1ms linear calc(var(--d, 0ms) + 1100ms) forwards;
+  }
+
+  /* The school day's line and the panel it is in follow the scroll itself,
+     where the browser can do that; elsewhere they are simply finished. */
+  @supports (animation-timeline: view()) {
+    .m-day {
+      view-timeline: --day block;
+    }
+    .m-day-line {
+      transform-origin: top;
+      animation: m-draw linear both;
+      animation-timeline: --day;
+      animation-range: entry 40% exit 40%;
+    }
+    .m-open {
+      animation: m-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  /* The register sent with no signal. Each state gives way to the next; the
+     last, "Sent", is the one that stays and the only one without motion. */
+  [data-motion='wait'] .m-sent {
+    opacity: 0;
+  }
+  [data-motion='play'] .m-sent {
+    animation: m-pop 420ms ease-out 5200ms backwards;
+  }
+  [data-motion='play'] .m-no-signal {
+    animation: m-between 3900ms ease-out 700ms;
+  }
+  [data-motion='play'] .m-waiting {
+    animation: m-between 2700ms ease-out 1900ms;
+  }
+  [data-motion='play'] .m-flies {
+    animation: m-flies 900ms cubic-bezier(0.5, 0, 0.8, 0.4) 4500ms;
+  }
+  [data-motion='wait'] .m-bar,
+  [data-motion='play'] .m-bar {
+    transform-origin: bottom;
+  }
+  [data-motion='play'] .m-bar {
+    animation: m-bar 3900ms ease-in-out 600ms;
+  }
+}
+@keyframes m-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes m-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes m-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+}
+@keyframes m-slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from-x));
+  }
+}
+@keyframes m-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.5) rotate(-6deg);
+  }
+}
+@keyframes m-print {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes m-hidden-text {
+  from {
+    color: transparent;
+  }
+}
+@keyframes m-count {
+  from {
+    --n: var(--from);
+  }
+  to {
+    --n: var(--to);
+  }
+}
+@keyframes m-gone {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes m-between {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+}
+@keyframes m-flies {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(120px, -90px) scale(0.5) rotate(12deg);
+  }
+}
+@keyframes m-bar {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  12%,
+  88% {
+    transform: scaleY(0.25);
+    opacity: 0.35;
+  }
+}
+@keyframes m-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes m-open {
+  from {
+    clip-path: inset(0 3% 0 3% round 2.5rem 2.5rem 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+  }
 }
 
 /* Long-form legal text: headings, paragraphs, lists and tables, without a

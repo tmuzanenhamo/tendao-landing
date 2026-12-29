@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import AppPanel, { Chip } from './fragments/AppPanel';
+import Bubble from './fragments/Bubble';
+import Scene from './motion/Scene';
+import { after } from './motion/timing';
 
 // Only what is on Tendao's main branch (#406): the teacher assistant, marking
 // help on the marking page, and the pupils' tutors. Tutors are for secondary
@@ -7,31 +10,6 @@ import AppPanel, { Chip } from './fragments/AppPanel';
 // whose tutor the school or its teacher has not switched off. What the tutor is told to do is
 // worded as what it is told, not as a promise. Nothing here may claim more
 // than the app does.
-
-// Who is speaking is said in words as well as by colour and side, so a
-// screen reader can tell the question from the answer.
-function Bubble({
-  who,
-  asking,
-  children,
-}: {
-  who: string;
-  asking: boolean;
-  children: string;
-}) {
-  return (
-    <p
-      className={
-        asking
-          ? 'ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-sky-700 px-3 py-2 text-white'
-          : 'w-fit max-w-[85%] rounded-2xl rounded-bl-sm bg-gray-100 px-3 py-2'
-      }
-    >
-      <span className="sr-only">{who}: </span>
-      {children}
-    </p>
-  );
-}
 
 export default function Educator() {
   return (
@@ -61,7 +39,7 @@ export default function Educator() {
               <li>
                 Who has not handed in? Who is slipping? How far behind is the
                 scheme of work? Ask in plain words, and get the answer from your
-                own classes.
+                own classes. Heads can ask about the whole school.
               </li>
               <li>
                 Turn a gap into a revision assignment in seconds. It opens in
@@ -72,24 +50,24 @@ export default function Educator() {
                 feedback for each one, then check it and save it yourself.
               </li>
             </ul>
-            <figure className="mt-8 w-full max-w-[24rem]">
+            <Scene as="figure" className="mt-8 w-full max-w-[24rem]">
               <AppPanel title="Ask Tendao">
                 <div className="space-y-2">
                   <Bubble who="Teacher" asking>
                     Who is falling behind in Form 4 Blue maths?
                   </Bubble>
-                  <Bubble who="Tendao" asking={false}>
+                  <Bubble who="Tendao" asking={false} delay={1300}>
                     Two pupils have been below the pass mark two terms running:
                     Chiedza Sibanda (44, then 41) and Tapiwa Gumbo (47, then
                     39).
                   </Bubble>
-                  <Bubble who="Teacher" asking>
+                  <Bubble who="Teacher" asking delay={2700}>
                     Draft a revision assignment on simultaneous equations.
                   </Bubble>
-                  <Bubble who="Tendao" asking={false}>
+                  <Bubble who="Tendao" asking={false} delay={4000}>
                     Here is a draft with six questions, easiest first.
                   </Bubble>
-                  <p className="pt-1">
+                  <p className="m-pop pt-1" style={after(4500)}>
                     <span className="inline-flex rounded-md bg-amber-300 px-3 py-1 font-semibold">
                       Open in the assignment form
                     </span>
@@ -99,7 +77,7 @@ export default function Educator() {
               <figcaption className="mt-2 text-xs text-ink-muted">
                 An example conversation.
               </figcaption>
-            </figure>
+            </Scene>
           </article>
 
           <article className="bg-maroon-soft px-6 pb-10 pt-8 sm:px-10">
@@ -126,19 +104,19 @@ export default function Educator() {
                 and the tutor is told to flag a pupil who seems unsafe.
               </li>
             </ul>
-            <figure className="mt-8 w-full max-w-[24rem]">
+            <Scene as="figure" className="mt-8 w-full max-w-[24rem]">
               <AppPanel
                 title="Mathematics tutor"
                 notice="Your teacher and the school’s administrators can read these conversations."
               >
                 <div className="space-y-2">
-                  <p className="ml-auto w-fit">
+                  <p className="m-pop ml-auto w-fit">
                     <Chip tone="sky">Photo of my working</Chip>
                   </p>
-                  <Bubble who="Pupil" asking>
+                  <Bubble who="Pupil" asking delay={500}>
                     I keep getting y = 7 but the answer says 3.
                   </Bubble>
-                  <Bubble who="Tutor" asking={false}>
+                  <Bubble who="Tutor" asking={false} delay={2100}>
                     Your first two lines are right. On line 3 you took 2y away
                     instead of adding it. Try that line again: what do you get?
                   </Bubble>
@@ -147,7 +125,7 @@ export default function Educator() {
               <figcaption className="mt-2 text-xs text-ink-muted">
                 An example conversation.
               </figcaption>
-            </figure>
+            </Scene>
           </article>
         </div>
       </div>

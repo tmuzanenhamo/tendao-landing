@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import AppPanel, { Row } from './fragments/AppPanel';
+import Scene from './motion/Scene';
 
 export default function Phases() {
   return (
@@ -11,7 +12,10 @@ export default function Phases() {
         </h2>
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-xl bg-ink/10 lg:grid-cols-2">
-          <article className="relative bg-khaki-soft px-6 pb-10 pt-8 sm:px-10">
+          <Scene
+            as="article"
+            className="relative bg-khaki-soft px-6 pb-10 pt-8 sm:px-10"
+          >
             <p className="font-display text-lg font-bold text-khaki-deep">
               Primary school
             </p>
@@ -24,7 +28,8 @@ export default function Phases() {
                 every subject from one list.
               </li>
               <li>
-                Report cards print one page per pupil, ready to send home.
+                Report cards come one page per pupil, as a print or a PDF, ready
+                to send home.
               </li>
               <li>
                 Grading scales set up the way your school grades, down to the
@@ -40,21 +45,24 @@ export default function Phases() {
                 alt="A Grade 7 girl in a sky-blue dress and navy jersey"
                 width={386}
                 height={1300}
-                className="h-56 w-auto shrink-0 sm:h-64"
+                className="m-rise h-56 w-auto shrink-0 sm:h-64"
               />
               <AppPanel
                 title="Chipo Mutasa"
                 meta="Grade 7 · Term 2"
-                className="mb-2 w-full max-w-[17rem]"
+                className="m-slide-right mb-2 w-full max-w-[17rem]"
               >
                 <Row label="English" value="74" />
                 <Row label="Mathematics" value="81" />
                 <Row label="Shona" value="88" />
               </AppPanel>
             </div>
-          </article>
+          </Scene>
 
-          <article className="relative bg-maroon-soft px-6 pb-10 pt-8 sm:px-10">
+          <Scene
+            as="article"
+            className="relative bg-maroon-soft px-6 pb-10 pt-8 sm:px-10"
+          >
             <p className="font-display text-lg font-bold text-maroon">
               Secondary school
             </p>
@@ -84,19 +92,19 @@ export default function Phases() {
                 alt="An Upper 6 student in a maroon blazer carrying a file"
                 width={421}
                 height={1300}
-                className="h-56 w-auto shrink-0 sm:h-64"
+                className="m-rise h-56 w-auto shrink-0 sm:h-64"
               />
               <AppPanel
                 title="Tatenda Banda"
                 meta="Upper 6 · Cambridge A Level"
-                className="mb-2 w-full max-w-[17rem]"
+                className="m-slide-right mb-2 w-full max-w-[17rem]"
               >
                 <Row label="Mathematics" value="U6 Maths A" />
                 <Row label="Physics" value="U6 Physics" />
                 <Row label="Chemistry" value="U6 Chem B" />
               </AppPanel>
             </div>
-          </article>
+          </Scene>
         </div>
       </div>
     </section>

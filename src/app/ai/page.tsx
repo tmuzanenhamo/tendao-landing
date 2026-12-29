@@ -1,4 +1,5 @@
 import AppPanel, { Chip } from '@/components/fragments/AppPanel';
+import Bubble from '@/components/fragments/Bubble';
 import Block, { Blocks } from '@/components/page/Block';
 import Faqs from '@/components/page/Faqs';
 import PageHero from '@/components/page/PageHero';
@@ -10,29 +11,6 @@ export const metadata = pageMetadata(
   'AI help for teachers and pupils',
   'Ask Tendao about your classes, draft assignments, get suggested marks, and give Form 1 to Upper 6 pupils a tutor for each subject, with teachers in charge.'
 );
-
-function Bubble({
-  who,
-  asking,
-  children,
-}: {
-  who: string;
-  asking: boolean;
-  children: string;
-}) {
-  return (
-    <p
-      className={
-        asking
-          ? 'ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-sky-700 px-3 py-2 text-white'
-          : 'w-fit max-w-[85%] rounded-2xl rounded-bl-sm bg-gray-100 px-3 py-2'
-      }
-    >
-      <span className="sr-only">{who}: </span>
-      {children}
-    </p>
-  );
-}
 
 export default function AiPage() {
   return (
@@ -130,6 +108,16 @@ export default function AiPage() {
             When the school switches it on, the tutor also explains from the
             teacher’s own notes and textbook pages, and the teacher picks which
             pages it uses.
+          </p>
+        </Block>
+
+        <Block
+          title="More ways to study."
+          more={{ href: '/for-pupils', label: 'Tendao for pupils' }}
+        >
+          <p>
+            Flashcards, a study plan and quizzes sit beside the tutor, and work
+            whether or not the AI is on.
           </p>
         </Block>
 

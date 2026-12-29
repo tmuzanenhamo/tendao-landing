@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import AppPanel, { Chip, Row } from './fragments/AppPanel';
+import Count from './motion/Count';
+import Scene from './motion/Scene';
+import { after } from './motion/timing';
 
 type Beat = {
   time: string;
@@ -10,27 +13,37 @@ type Beat = {
   shows: ReactNode;
 };
 
+const register = [
+  { name: 'Chikore, Tafadzwa', present: true },
+  { name: 'Dube, Rumbidzai', present: true },
+  { name: 'Moyo, Farai', present: false },
+  { name: 'Ndlovu, Thandiwe', present: true },
+];
+
 const beats: Beat[] = [
   {
     time: '07:30',
     who: 'Class teacher',
     title: 'The register is taken',
-    body: 'Mark the class present or absent from a phone or a laptop. The office sees the same register straight away.',
+    body: 'Mark the class present or absent from a phone or a laptop, even with no signal. The office sees the same register as soon as it is sent.',
     shows: (
       <AppPanel title="Register" meta="Form 1 Blue · Wed 14 Oct">
-        <Row
-          label="Chikore, Tafadzwa"
-          value={<Chip tone="green">Present</Chip>}
-        />
-        <Row
-          label="Dube, Rumbidzai"
-          value={<Chip tone="green">Present</Chip>}
-        />
-        <Row label="Moyo, Farai" value={<Chip tone="amber">Absent</Chip>} />
-        <Row
-          label="Ndlovu, Thandiwe"
-          value={<Chip tone="green">Present</Chip>}
-        />
+        {register.map((pupil, index) => (
+          <Row
+            key={pupil.name}
+            label={pupil.name}
+            value={
+              <span
+                className="m-stamp inline-flex"
+                style={after(300 + index * 260)}
+              >
+                <Chip tone={pupil.present ? 'green' : 'amber'}>
+                  {pupil.present ? 'Present' : 'Absent'}
+                </Chip>
+              </span>
+            }
+          />
+        ))}
       </AppPanel>
     ),
   },
@@ -43,10 +56,17 @@ const beats: Beat[] = [
       <AppPanel title="Quadratic equations" meta="Opens 10:00">
         <p className="text-gray-600">Form 4 Blue · Mrs Ncube</p>
         <div className="mt-2 flex flex-wrap gap-2">
-          <Chip tone="sky">worked-examples.pdf</Chip>
-          <Chip tone="sky">factorising.mp4</Chip>
+          <span className="m-pop" style={after(300)}>
+            <Chip tone="sky">worked-examples.pdf</Chip>
+          </span>
+          <span className="m-pop" style={after(480)}>
+            <Chip tone="sky">factorising.mp4</Chip>
+          </span>
         </div>
-        <span className="mt-3 inline-flex rounded-md bg-amber-300 px-3 py-1 font-semibold">
+        <span
+          className="m-pop mt-3 inline-flex rounded-md bg-amber-300 px-3 py-1 font-semibold"
+          style={after(800)}
+        >
           Hand in
         </span>
       </AppPanel>
@@ -65,13 +85,25 @@ const beats: Beat[] = [
           <span className="text-xs text-gray-500">Exam 70%</span>
           <span className="text-xs text-gray-500">Term</span>
           <span>Moyo, Tariro</span>
-          <span>90</span>
-          <span>50</span>
-          <span className="font-semibold">62</span>
+          <span className="m-slide-left" style={after(200)}>
+            90
+          </span>
+          <span className="m-slide-right" style={after(200)}>
+            50
+          </span>
+          <span className="font-semibold">
+            <Count to={62} delay={700} />
+          </span>
           <span>Banda, Kuda</span>
-          <span>72</span>
-          <span>68</span>
-          <span className="font-semibold">69</span>
+          <span className="m-slide-left" style={after(400)}>
+            72
+          </span>
+          <span className="m-slide-right" style={after(400)}>
+            68
+          </span>
+          <span className="font-semibold">
+            <Count to={69} delay={900} />
+          </span>
         </div>
       </AppPanel>
     ),
@@ -82,11 +114,18 @@ const beats: Beat[] = [
     title: 'Fees are paid and receipted',
     body: 'Record a payment by cash, bank transfer, mobile money or card. The receipt prints at once, and the balance updates for the bursar and the parent.',
     shows: (
-      <AppPanel title="Receipt RCT-000412" meta="14 Oct 2026">
+      <AppPanel
+        title="Receipt RCT-000412"
+        meta="14 Oct 2026"
+        className="m-print"
+      >
         <Row label="Pupil" value="Kudzai Mutasa, Grade 5" />
         <Row label="Method" value="Mobile money" />
         <Row label="Amount" value="$120.00" strong />
-        <Row label="Balance for Term 3" value="$50.00" />
+        <Row
+          label="Balance for Term 3"
+          value={<Count from={170} to={50} before="$" end=".00" delay={1100} />}
+        />
       </AppPanel>
     ),
   },
@@ -94,10 +133,10 @@ const beats: Beat[] = [
     time: '18:00',
     who: 'Parents',
     title: 'Home hears about it',
-    body: 'When a teacher marks a piece of work, the parent gets a text by SMS or WhatsApp. Announcements, each child’s work and the fee statement are waiting in Tendao whenever they look.',
+    body: 'When a teacher marks a piece of work, the parent gets a text by SMS or WhatsApp. They hear when a report card is ready, too. Announcements, each child’s work and the fee statement are waiting in Tendao whenever they look.',
     shows: (
       <div className="font-app text-sm">
-        <div className="max-w-[19rem] rounded-2xl rounded-bl-sm bg-green-50 px-4 py-3 text-gray-800">
+        <div className="m-pop max-w-[19rem] rounded-2xl rounded-bl-sm bg-green-50 px-4 py-3 text-gray-800">
           Tariro’s Mathematics homework has been marked. Sign in to Tendao to
           see her mark and her teacher’s feedback.
           <p className="mt-1 text-right text-[11px] text-gray-500">18:02</p>
@@ -112,9 +151,9 @@ export default function SchoolDay() {
   return (
     <section
       id="day"
-      className="scroll-mt-8 bg-blazer-deep py-20 text-white sm:py-28"
+      className="m-open scroll-mt-8 bg-blazer-deep py-20 text-white sm:py-28"
     >
-      <div className="mx-auto grid max-w-page gap-12 px-4 sm:px-6 lg:grid-cols-[18rem_1fr] lg:gap-16">
+      <div className="relative z-[2] mx-auto grid max-w-page gap-12 px-4 sm:px-6 lg:grid-cols-[18rem_1fr] lg:gap-16">
         <div className="lg:sticky lg:top-12 lg:self-start">
           <h2 className="font-display text-4xl font-bold leading-tight tracking-[-0.01em] sm:text-5xl">
             One school day, one system.
@@ -134,30 +173,41 @@ export default function SchoolDay() {
           </Link>
         </div>
 
-        <ol className="relative border-l-2 border-khaki pl-8 sm:pl-12">
-          {beats.map((beat) => (
-            <li
-              key={beat.time}
-              className="relative grid gap-6 pb-14 last:pb-0 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-10"
-            >
-              <span
-                aria-hidden
-                className="absolute -left-[calc(2rem+7px)] top-3 h-3 w-3 rounded-full border-2 border-khaki bg-blazer-deep sm:-left-[calc(3rem+7px)]"
-              />
-              <div>
-                <p className="font-display text-3xl font-bold tabular-nums text-khaki">
-                  <time>{beat.time}</time>
-                </p>
-                <h3 className="mt-2 text-xl font-bold">{beat.title}</h3>
-                <p className="text-sm font-semibold text-white/60">
-                  {beat.who}
-                </p>
-                <p className="mt-3 max-w-prose text-white/80">{beat.body}</p>
-              </div>
-              <div>{beat.shows}</div>
-            </li>
-          ))}
-        </ol>
+        <div data-dots="day" className="m-day relative">
+          <span
+            aria-hidden
+            className="absolute left-0 top-0 h-full w-0.5 bg-khaki/25"
+          />
+          <span
+            aria-hidden
+            className="m-day-line absolute left-0 top-0 h-full w-0.5 bg-khaki"
+          />
+          <ol className="pl-[calc(2rem+2px)] sm:pl-[calc(3rem+2px)]">
+            {beats.map((beat) => (
+              <Scene
+                as="li"
+                key={beat.time}
+                className="relative grid gap-6 pb-14 last:pb-0 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-10"
+              >
+                <span
+                  aria-hidden
+                  className="m-stamp absolute -left-[calc(2rem+7px)] top-3 h-3 w-3 rounded-full border-2 border-khaki bg-khaki sm:-left-[calc(3rem+7px)]"
+                />
+                <div>
+                  <p className="font-display text-3xl font-bold tabular-nums text-khaki">
+                    <time>{beat.time}</time>
+                  </p>
+                  <h3 className="mt-2 text-xl font-bold">{beat.title}</h3>
+                  <p className="text-sm font-semibold text-white/60">
+                    {beat.who}
+                  </p>
+                  <p className="mt-3 max-w-prose text-white/80">{beat.body}</p>
+                </div>
+                <div>{beat.shows}</div>
+              </Scene>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
