@@ -72,7 +72,7 @@ export default function Home() {
             </h2>
             <PlatformMap short />
             <Link href="/platform#map" className="btn-quiet mt-4 px-0">
-              What each part does
+              See the whole platform
             </Link>
           </div>
         </section>
