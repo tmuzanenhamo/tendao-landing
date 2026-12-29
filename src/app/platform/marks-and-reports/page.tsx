@@ -3,6 +3,8 @@ import Block, { Blocks } from '@/components/page/Block';
 import Faqs from '@/components/page/Faqs';
 import PageHero from '@/components/page/PageHero';
 import PageShell from '@/components/page/PageShell';
+import Film from '@/components/video/Film';
+import { videos } from '@/content/videos';
 import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata = pageMetadata(
@@ -80,6 +82,17 @@ export default function MarksPage() {
             drafted beside the published card, so nothing changes in front of a
             parent until it is ready.
           </p>
+        </Block>
+
+        <Block
+          title="Watch a report card reach a parent."
+          visual={<Film video={videos.reportCard} />}
+        >
+          <p>
+            The teacher adds a comment for each pupil. The office reviews the
+            class’s cards and publishes them.
+          </p>
+          <p>The parent opens the card on a phone, or downloads it as a PDF.</p>
         </Block>
 
         <Block title="See who needs help, and record what you did.">

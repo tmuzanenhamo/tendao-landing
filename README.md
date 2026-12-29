@@ -39,6 +39,7 @@ domain the site is served on. `next.config.mjs` sends the Vercel address there.
 | `src/components/fragments/`   | Pieces of the real app's interface, drawn with its own styles |
 | `src/content/pupils.tsx`      | The line-up: each pupil and what Tendao keeps for them        |
 | `src/content/platform-map.ts` | Everything Tendao covers, and which roles use each part       |
+| `src/content/videos.ts`       | The films of the app. The files are in `public/videos`        |
 | `src/components/motion/`      | Things that move once, when scrolled to                       |
 | `src/components/hero/`        | The dots that run from the hero to the school day             |
 | `public/people/`              | Cut-out photos of pupils, staff and parents                   |

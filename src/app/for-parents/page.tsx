@@ -3,6 +3,8 @@ import Block, { Blocks } from '@/components/page/Block';
 import Faqs from '@/components/page/Faqs';
 import PageHero from '@/components/page/PageHero';
 import PageShell from '@/components/page/PageShell';
+import Film from '@/components/video/Film';
+import { videos } from '@/content/videos';
 import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata = pageMetadata(
@@ -45,6 +47,20 @@ export default function ParentsPage() {
           <p>
             See each child’s invoices and payments and what is still owed,
             without waiting for the office. Print a receipt for any payment.
+          </p>
+        </Block>
+
+        <Block
+          title="Watch it on a phone."
+          visual={<Film video={videos.forParents} />}
+        >
+          <p>
+            A parent opens their child’s schoolwork and reads the mark and what
+            the teacher said about it.
+          </p>
+          <p>
+            Then they check the fee balance and the receipt for their last
+            payment.
           </p>
         </Block>
 

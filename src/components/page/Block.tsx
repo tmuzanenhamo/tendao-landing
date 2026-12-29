@@ -9,11 +9,14 @@ export default function Block({
   title,
   children,
   visual,
+  wide = false,
   more,
 }: {
   title: string;
   children: ReactNode;
   visual?: ReactNode;
+  /** Gives the picture its whole column, for one that is wider than tall. */
+  wide?: boolean;
   more?: { href: string; label: string };
 }) {
   const body = (
@@ -47,7 +50,7 @@ export default function Block({
             <div className="mt-4">{body}</div>
           </div>
           <div
-            className="m-rise mt-4 max-w-[26rem] lg:mt-0 lg:pt-2"
+            className={`m-rise mt-4 lg:mt-0 lg:pt-2 ${wide ? '' : 'max-w-[26rem]'}`}
             style={after(120)}
           >
             {visual}

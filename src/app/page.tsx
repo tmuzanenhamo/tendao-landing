@@ -14,6 +14,8 @@ import PupilLineup from '@/components/PupilLineup';
 import SchoolDay from '@/components/SchoolDay';
 import SiteHeader from '@/components/SiteHeader';
 import StructuredData from '@/components/StructuredData';
+import Film from '@/components/video/Film';
+import { videos } from '@/content/videos';
 import { homeDescription, homeTitle, sharePreview } from '@/lib/page-metadata';
 
 export const metadata: Metadata = {
@@ -46,6 +48,21 @@ export default function Home() {
 
         <SchoolDay />
         <NoSignal />
+        <section id="film" className="scroll-mt-8 py-20 sm:py-28">
+          <div className="mx-auto grid max-w-page grid-cols-1 items-center gap-x-16 gap-y-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+            <div>
+              <h2 className="text-balance font-display text-4xl font-bold leading-tight tracking-[-0.01em] sm:text-5xl">
+                See the real thing in 30 seconds.
+              </h2>
+              <p className="mt-4 max-w-prose text-ink-muted">
+                The register is taken at eight, homework gets its feedback
+                before lunch, and a payment recorded in the afternoon is on the
+                parent’s phone.
+              </p>
+            </div>
+            <Film video={videos.schoolDay} />
+          </div>
+        </section>
         <Phases />
         <People />
         <section id="covers" className="scroll-mt-8 py-20 sm:py-28">
