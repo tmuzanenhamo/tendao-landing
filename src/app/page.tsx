@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Closing from '@/components/Closing';
 import Educator from '@/components/Educator';
 import GettingStarted from '@/components/GettingStarted';
+import RecordDots from '@/components/hero/RecordDots';
 import Hero from '@/components/Hero';
+import NoSignal from '@/components/NoSignal';
+import PlatformMap from '@/components/PlatformMap';
 import People from '@/components/People';
 import Pricing from '@/components/Pricing';
 import Phases from '@/components/Phases';
@@ -22,11 +26,12 @@ export default function Home() {
     <>
       <StructuredData />
       <SiteHeader overlay />
-      <main id="main">
+      <main id="main" className="relative">
+        <RecordDots />
         <Hero />
 
         <section id="pupils" className="scroll-mt-8 py-20 sm:py-28">
-          <div className="mx-auto max-w-page px-4 sm:px-6">
+          <div className="relative z-[2] mx-auto max-w-page px-4 sm:px-6">
             <h2 className="max-w-[22ch] font-display text-4xl font-bold leading-tight tracking-[-0.01em] sm:text-5xl">
               The four-year-old with a lunch box and the A Level student with a
               file.
@@ -40,8 +45,20 @@ export default function Home() {
         </section>
 
         <SchoolDay />
+        <NoSignal />
         <Phases />
         <People />
+        <section id="covers" className="scroll-mt-8 py-20 sm:py-28">
+          <div className="mx-auto max-w-page px-4 sm:px-6">
+            <h2 className="mb-8 max-w-[20ch] font-display text-4xl font-bold leading-tight tracking-[-0.01em] sm:text-5xl">
+              Everything it covers. Find your part.
+            </h2>
+            <PlatformMap short />
+            <Link href="/platform#map" className="btn-quiet mt-4 px-0">
+              What each part does
+            </Link>
+          </div>
+        </section>
         <GettingStarted />
         <Educator />
         <Pricing />

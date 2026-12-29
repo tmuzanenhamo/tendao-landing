@@ -1,15 +1,27 @@
 import Image from 'next/image';
+import Link from 'next/link';
+import Scene from './motion/Scene';
+import { after } from './motion/timing';
 
-const people = [
+type Person = {
+  slug: string;
+  width: number;
+  role: string;
+  alt: string;
+  points: string[];
+  more?: { href: string; label: string };
+};
+
+const people: Person[] = [
   {
     slug: 'head',
     width: 378,
     role: 'Heads',
     alt: 'A headmistress in a charcoal suit',
     points: [
-      'See pass rates by subject and paper, and compare two sets of the same subject.',
+      'Ask for any figure about the school in plain words, if the AI is switched on.',
       'Find the pupils who are falling behind, and record what the school did about each one.',
-      'See which schemes of work are behind.',
+      'Follow each applicant from first enquiry to first day.',
     ],
   },
   {
@@ -18,9 +30,9 @@ const people = [
     role: 'Bursars',
     alt: 'A bursar in a white shirt and tie holding a receipt book',
     points: [
-      'Set fee structures and raise invoices in US dollars.',
-      'Record cash, bank, mobile money and card payments, and print the receipt.',
-      'See what has been collected this term, and what is still owed.',
+      'Raise a whole year group’s invoices at once, and print a receipt for every payment.',
+      'Bill a sponsor their share and the family the rest.',
+      'Record what the school spends, from suppliers to petty cash, against a budget.',
     ],
   },
   {
@@ -28,10 +40,11 @@ const people = [
     width: 390,
     role: 'Teachers',
     alt: 'A teacher in a mustard blouse holding an open mark book',
+    more: { href: '/for-teachers', label: 'For teachers' },
     points: [
       'Write the term’s scheme of work and tick topics off as you teach them.',
-      'Set work with attachments and short videos, and mark what comes back.',
-      'Enter marks for your groups, and the term mark works itself out.',
+      'Take the register, enter marks and mark homework with no connection.',
+      'Set work with attachments and short videos, and let the term mark work itself out.',
     ],
   },
   {
@@ -39,11 +52,24 @@ const people = [
     width: 418,
     role: 'Parents',
     alt: 'A father in a checked shirt smiling at his phone',
+    more: { href: '/for-parents', label: 'For parents' },
     points: [
       'See each child’s work exactly as the child sees it.',
-      'Check the fee statement without phoning the office.',
-      'Get a text by SMS or WhatsApp when work is marked.',
+      'Check the fee statement without phoning the office, and get a text when work is marked.',
+      'Ask for a boarder’s weekend leave, and hear when they have left and returned.',
     ],
+  },
+  {
+    slug: 'form-4-girl',
+    width: 409,
+    role: 'Pupils',
+    alt: 'A Form 4 girl in school uniform',
+    points: [
+      'Hand in work from a phone, and see the mark and the feedback.',
+      'Revise with flashcards that come back just before they are forgotten.',
+      'Plan the weeks before exams, with or without a connection.',
+    ],
+    more: { href: '/for-pupils', label: 'For pupils' },
   },
 ];
 
@@ -55,17 +81,18 @@ export default function People() {
           Each person gets their own view of the school day.
         </h2>
 
-        <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-          {people.map((person) => (
-            <li key={person.slug}>
-              <div className="flex h-72 items-end justify-center border-b-2 border-ink/80 sm:h-80">
+        <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-5 lg:gap-x-6">
+          {people.map((person, index) => (
+            <Scene as="li" key={person.slug}>
+              <div className="flex h-72 items-end justify-center border-b-2 border-ink/80 sm:h-80 lg:h-72">
                 <Image
                   src={`/people/${person.slug}.webp`}
                   alt={person.alt}
                   width={person.width}
                   height={1300}
                   sizes="(min-width: 640px) 110px, 100px"
-                  className="h-full w-auto"
+                  className="m-rise h-full w-auto"
+                  style={after(index * 90)}
                 />
               </div>
               <h3 className="mt-5 font-display text-2xl font-bold">
@@ -76,7 +103,12 @@ export default function People() {
                   <li key={point}>{point}</li>
                 ))}
               </ul>
-            </li>
+              {person.more && (
+                <Link href={person.more.href} className="btn-quiet mt-2 px-0">
+                  {person.more.label}
+                </Link>
+              )}
+            </Scene>
           ))}
         </ul>
       </div>
