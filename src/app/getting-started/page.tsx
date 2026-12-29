@@ -28,7 +28,7 @@ const steps = [
   },
   {
     title: 'Set up your fees.',
-    body: 'Enter each year group’s fees for the term and raise the invoices. Opening balances do not come in with the roll, so agree how to bring them in with your bursar.',
+    body: 'Enter each year group’s fees for the term and raise the invoices. What each pupil already owed comes in from a separate spreadsheet, so ask your bursar to prepare one.',
   },
   {
     title: 'Run one real week.',

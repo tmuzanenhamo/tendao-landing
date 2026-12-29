@@ -25,9 +25,9 @@ export default function MarksPage() {
         }
       >
         <p>
-          Teachers enter marks for the groups they teach. Tendao weighs them the
-          way your school does, grades them on your scales and puts them on the
-          report card.
+          Teachers enter marks for the groups they teach, with or without a
+          connection. Tendao weighs them the way your school does, grades them
+          on your scales and puts them on the report card.
         </p>
       </PageHero>
 
@@ -70,11 +70,13 @@ export default function MarksPage() {
         >
           <p>
             Report cards show each subject, the average, the position in class
-            and the aggregate. The office adds the form teacher’s comment while
-            the card is a draft, then publishes it to the family.
+            and the aggregate. Each teacher writes a comment for each pupil in
+            their subject, the office adds the form teacher’s, and then the card
+            is published to the family.
           </p>
           <p>
-            Print the whole class at once, one card per page. A correction is
+            Print the whole class at once, one card per page, or download it as
+            a PDF with your school’s crest and signatures. A correction is
             drafted beside the published card, so nothing changes in front of a
             parent until it is ready.
           </p>
@@ -115,8 +117,8 @@ export default function MarksPage() {
             question: 'Can teachers write a comment for each subject?',
             answer: (
               <p>
-                Not yet. Each report card has one form-teacher comment, added by
-                the office before the card is published.
+                Yes, for each pupil, each term. There is a form teacher’s
+                comment as well.
               </p>
             ),
           },

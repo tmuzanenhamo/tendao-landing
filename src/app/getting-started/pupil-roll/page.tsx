@@ -125,8 +125,9 @@ export default function PupilRollGuide() {
 
         <Block title="Fees come separately.">
           <p>
-            The roll does not bring in fee balances. Agree the date and the
-            amounts with your bursar, and enter them separately.
+            The roll does not bring in fee balances. The bursar loads those from
+            a spreadsheet of their own, with each pupil’s username and what they
+            owed. Agree the date and the amounts first.
           </p>
         </Block>
 

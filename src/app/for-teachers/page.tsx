@@ -23,7 +23,9 @@ export default function TeachersPage() {
         <Block title="Plan the term.">
           <p>
             Write the scheme of work for each group and tick topics off as you
-            teach them. Pupils and parents can see the plan too.
+            teach them. Type the whole term into a grid, copy an earlier plan,
+            or fill in a spreadsheet and upload it. Pupils and parents can see
+            the plan too.
           </p>
         </Block>
 
@@ -38,15 +40,16 @@ export default function TeachersPage() {
         <Block title="Mark what comes back.">
           <p>
             Pupils hand in a photo or a file, with a note. Late work is marked
-            as late. Give a score and feedback, and the pupil and their parent
-            are told it has been marked.
+            as late. Give a score and feedback, with or without a connection,
+            and the pupil and their parent are told it has been marked.
           </p>
         </Block>
 
         <Block title="Take the register.">
           <p>
             Mark your groups present or absent from a phone or a laptop. The
-            office sees it straight away.
+            office sees it straight away. No signal? Mark it anyway: it is kept
+            on your device and sent when you are back online.
           </p>
         </Block>
 

@@ -116,8 +116,10 @@ export default function FeesPage() {
             question: 'Can we bring in the balances parents already owe?',
             answer: (
               <p>
-                The roll import brings in pupils and guardians, not fees. Talk
-                to us about opening balances during your walkthrough.
+                Yes. The bursar loads what each pupil owed from a spreadsheet,
+                once, and it shows on their statement as a balance brought
+                forward. It is separate from the roll import, which brings in
+                pupils and guardians only.
               </p>
             ),
           },

@@ -56,7 +56,8 @@ export default function PlatformPage() {
         >
           <p>
             A teacher marks their group present or absent from a phone or a
-            laptop. The office sees the same register, and so do parents.
+            laptop, with or without a connection. The office sees the same
+            register, and so do parents.
           </p>
           <p>
             Teachers can only mark the groups they teach. Administrators can
@@ -91,7 +92,7 @@ export default function PlatformPage() {
           </p>
           <p>
             Report cards show the average, the position in class and the
-            aggregate, and print one pupil to a page.
+            aggregate, and come as a print or a PDF, one pupil to a page.
           </p>
         </Block>
 
@@ -113,7 +114,7 @@ export default function PlatformPage() {
           <p>
             A parent signs in to see each child’s work, published report cards,
             attendance and fee statement. When the school switches it on, they
-            also get a text by SMS or WhatsApp when work is marked.
+            also get a text when work is marked or a report card is ready.
           </p>
         </Block>
 
@@ -133,8 +134,8 @@ export default function PlatformPage() {
           more={{ href: '/trust', label: 'Your school’s data' }}
         >
           <p>
-            Sign-ins, payments, mark changes, grading changes and published
-            report cards are kept in an activity log that the school’s
+            Sign-ins, payments, spending, mark changes, grading changes and
+            published report cards are kept in an activity log that the school’s
             administrators can read.
           </p>
         </Block>

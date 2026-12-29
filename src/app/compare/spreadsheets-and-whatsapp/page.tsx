@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/page-metadata';
 export const metadata = pageMetadata(
   '/compare/spreadsheets-and-whatsapp',
   'Tendao or spreadsheets and WhatsApp?',
-  'An honest comparison of running a school on spreadsheets and WhatsApp groups with running it on Tendao, including what Tendao does not do.'
+  'An honest comparison of running a school on spreadsheets and WhatsApp groups with running it on Tendao, including what still needs a connection.'
 );
 
 const rows = [
@@ -38,12 +38,13 @@ const rows = [
     before:
       'Class WhatsApp groups. Quick, but notices get lost in the chatter.',
     tendao:
-      'Announcements in Tendao, and a text when work is marked. Parents cannot reply in Tendao.',
+      'Announcements in Tendao, and a text when work is marked or a report card is ready. Parents cannot reply in Tendao.',
   },
   {
     task: 'Without internet',
     before: 'A spreadsheet works offline.',
-    tendao: 'Tendao needs a connection. It does not work offline.',
+    tendao:
+      'Take the register, enter marks and hand in work with no connection. It is kept on the device and sent when you are back online. Taking payments and publishing report cards still need a connection.',
   },
   {
     task: 'Cost',

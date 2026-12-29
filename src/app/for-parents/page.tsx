@@ -59,7 +59,8 @@ export default function ParentsPage() {
           <p>
             Announcements and messages from the school wait for you in Tendao.
             If the school has switched it on, you also get a text by SMS or
-            WhatsApp when your child’s work is marked.
+            WhatsApp when your child’s work is marked, and by SMS when a report
+            card is ready. The text never says the mark.
           </p>
         </Block>
       </Blocks>
