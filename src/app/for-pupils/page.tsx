@@ -5,6 +5,8 @@ import Block, { Blocks } from '@/components/page/Block';
 import Faqs from '@/components/page/Faqs';
 import PageHero from '@/components/page/PageHero';
 import PageShell from '@/components/page/PageShell';
+import Film from '@/components/video/Film';
+import { videos } from '@/content/videos';
 import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata = pageMetadata(
@@ -75,6 +77,20 @@ export default function PupilsPage() {
             covering this term. Type a question or send a photo of your working.
             It coaches you to the answer. It is told not to do your homework for
             you.
+          </p>
+        </Block>
+
+        <Block
+          title="Stuck halfway? Send a photo."
+          visual={<Film video={videos.photoOfWorking} />}
+        >
+          <p>
+            Watch a pupil stop in the middle of a quadratic equation, photograph
+            the page and ask what to do next.
+          </p>
+          <p>
+            The tutor reads the working, says what is right so far and asks a
+            question that leads to the next line.
           </p>
         </Block>
 

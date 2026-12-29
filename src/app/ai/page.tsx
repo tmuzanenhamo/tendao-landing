@@ -4,6 +4,8 @@ import Block, { Blocks } from '@/components/page/Block';
 import Faqs from '@/components/page/Faqs';
 import PageHero from '@/components/page/PageHero';
 import PageShell from '@/components/page/PageShell';
+import Film from '@/components/video/Film';
+import { videos } from '@/content/videos';
 import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata = pageMetadata(
@@ -108,6 +110,21 @@ export default function AiPage() {
             When the school switches it on, the tutor also explains from the
             teacher’s own notes and textbook pages, and the teacher picks which
             pages it uses.
+          </p>
+        </Block>
+
+        <Block
+          title="Watch the tutor answer from a teacher’s own notes."
+          wide
+          visual={<Film video={videos.notesToTutor} />}
+        >
+          <p>
+            A teacher adds a PDF of class notes, checks what Tendao read, and
+            approves the page pupils’ tutor may use.
+          </p>
+          <p>
+            A pupil asks about page 4. The answer comes with a link back to that
+            page, so they can check it.
           </p>
         </Block>
 

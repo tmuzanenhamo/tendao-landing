@@ -3,6 +3,8 @@ import Block, { Blocks } from '@/components/page/Block';
 import Faqs from '@/components/page/Faqs';
 import PageHero from '@/components/page/PageHero';
 import PageShell from '@/components/page/PageShell';
+import Film from '@/components/video/Film';
+import { videos } from '@/content/videos';
 import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata = pageMetadata(
@@ -64,6 +66,17 @@ export default function FeesPage() {
             it. Parents and pupils can print their own receipts too. Invoices
             carry the crest and how to pay.
           </p>
+        </Block>
+
+        <Block
+          title="Watch a payment change the balance."
+          visual={<Film video={videos.billToBalance} />}
+        >
+          <p>
+            A pupil is billed $170 for the term. The bursar records $120 of
+            mobile money and the receipt is ready to print.
+          </p>
+          <p>The parent’s phone shows the same record: $50 still owed.</p>
         </Block>
 
         <Block

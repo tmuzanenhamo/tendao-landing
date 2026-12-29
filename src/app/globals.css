@@ -324,3 +324,53 @@
     @apply font-semibold text-ink;
   }
 }
+
+/* The platform map. A ring runs over the boxes that belong to the person
+   chosen, and a box opens smoothly where the browser can animate to a height
+   it does not know; elsewhere it opens at once and its words fade in. */
+.map-ripple {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .map-ripple {
+    animation: map-ripple 650ms ease-out var(--d, 0ms);
+  }
+  .map-box[open] > div {
+    animation: m-rise-small 280ms ease-out;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .map-box {
+      interpolate-size: allow-keywords;
+    }
+    .map-box::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 280ms ease-out,
+        content-visibility 280ms allow-discrete;
+    }
+    .map-box[open]::details-content {
+      height: auto;
+    }
+  }
+}
+@keyframes map-ripple {
+  from {
+    opacity: 1;
+    box-shadow: 0 0 0 0 #c8a456;
+  }
+  to {
+    opacity: 0;
+    box-shadow: 0 0 0 12px #c8a45600;
+  }
+}
+@keyframes m-rise-small {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

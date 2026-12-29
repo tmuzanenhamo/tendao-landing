@@ -3,6 +3,7 @@
 import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
+import { after } from '@/components/motion/timing';
 import {
   platformMap,
   roles,
@@ -11,12 +12,16 @@ import {
 } from '@/content/platform-map';
 
 // Everything Tendao covers, lit up by who is asking. Boxes are the browser's
-// own open-and-close, so all of it can be read with no JavaScript; `short`
-// leaves out what each one does.
+// own open-and-close, so all of it can be read with no JavaScript. `short`
+// packs the closed boxes side by side on a phone, for a page where the map is
+// one section of many.
 export default function PlatformMap({ short = false }: { short?: boolean }) {
   const [role, setRole] = useState<Role | null>(null);
+  // The box under the pointer or the keyboard, whose people light up above.
+  const [touched, setTouched] = useState<MapBox | null>(null);
   const lit = (box: MapBox) => role === null || box.who.includes(role);
-  const count = platformMap.flatMap((group) => group.boxes).filter(lit).length;
+  const boxes = platformMap.flatMap((group) => group.boxes);
+  const count = boxes.filter(lit).length;
 
   return (
     <div>
@@ -32,23 +37,29 @@ export default function PlatformMap({ short = false }: { short?: boolean }) {
             type="button"
             aria-pressed={role === each}
             onClick={() => setRole(role === each ? null : each)}
-            className="min-h-11 rounded-full border border-ink/25 bg-white px-4 font-semibold transition hover:border-blazer active:scale-95 aria-pressed:border-blazer aria-pressed:bg-blazer aria-pressed:text-white"
+            className={`min-h-11 rounded-full border px-4 font-semibold transition duration-200 hover:border-blazer active:scale-95 aria-pressed:border-blazer aria-pressed:bg-blazer aria-pressed:text-white ${
+              touched?.who.includes(each)
+                ? '-translate-y-0.5 border-khaki bg-khaki-soft'
+                : 'border-ink/25 bg-white'
+            }`}
           >
             {each}
           </button>
         ))}
       </div>
-      <p aria-live="polite" className="sr-only">
-        {role && `${count} parts are for: ${role}. `}
+      <p aria-live="polite" className="mt-4 min-h-6 text-ink-muted">
+        {role
+          ? `${role}: ${count} of ${boxes.length} parts. Press ${role} again to see them all.`
+          : 'Press a card to see what it does.'}
       </p>
 
-      <div className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {platformMap.map((group) => (
           <section
             key={group.group}
-            // On a phone the parts that are not theirs are left out: dimmed,
-            // they would only push the lit ones off the screen.
-            className={group.boxes.some(lit) ? '' : 'hidden sm:block'}
+            // What is not theirs is hidden, not dimmed: dimmed, it only pushed
+            // their own parts off the screen.
+            hidden={!group.boxes.some(lit)}
           >
             <h3 className="border-b-2 border-ink/80 pb-2 font-display text-lg font-bold">
               {group.group}
@@ -76,43 +87,60 @@ export default function PlatformMap({ short = false }: { short?: boolean }) {
                         , switched on by the school
                       </span>
                     )}
-                    {!on && <span className="sr-only">, not for: {role}</span>}
                   </>
                 );
-                const look = `rounded-lg border transition duration-300 ${
-                  on
-                    ? role
-                      ? 'border-blazer bg-blazer-soft'
-                      : 'border-ink/15 bg-white'
-                    : 'hidden border-transparent bg-transparent text-ink-muted sm:block'
-                }`;
+                const look = `relative rounded-lg border transition duration-300 has-[details[open]]:w-full ${role ? 'border-blazer bg-blazer-soft hover:-translate-y-0.5 hover:shadow-md' : 'border-ink/15 bg-white hover:-translate-y-0.5 hover:border-blazer hover:shadow-md has-[details[open]]:border-blazer'}`;
                 return (
-                  <li key={box.name} className={look}>
-                    {short ? (
-                      <p className="px-3 py-2 font-semibold">{name}</p>
-                    ) : (
-                      <details className="group">
-                        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-semibold [&::-webkit-details-marker]:hidden">
-                          <span>{name}</span>
-                          <ChevronDown
-                            aria-hidden
-                            className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
-                          />
-                        </summary>
-                        <div className="px-3 pb-3 text-[15px] text-ink-muted">
-                          <p>{box.body}</p>
-                          {box.href && (
-                            <Link
-                              href={box.href}
-                              className="mt-1 inline-flex min-h-9 items-center font-semibold text-blazer underline decoration-khaki decoration-2 underline-offset-4"
-                            >
-                              Read more
-                              <span className="sr-only"> about {box.name}</span>
-                            </Link>
-                          )}
-                        </div>
-                      </details>
+                  <li
+                    key={box.name}
+                    hidden={!on}
+                    className={look}
+                    onPointerEnter={(event) =>
+                      // A finger has no hover: it would light up and stay lit.
+                      event.pointerType === 'mouse' && setTouched(box)
+                    }
+                    onPointerLeave={() => setTouched(null)}
+                    onFocus={() => setTouched(box)}
+                    onBlur={() => setTouched(null)}
+                  >
+                    {on && role && (
+                      // Keyed by role, so it plays again for each one chosen.
+                      <span
+                        key={role}
+                        aria-hidden
+                        className="map-ripple"
+                        style={after(boxes.filter(lit).indexOf(box) * 35)}
+                      />
                     )}
+                    <details className="map-box group">
+                      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-semibold [&::-webkit-details-marker]:hidden">
+                        <span>{name}</span>
+                        <ChevronDown
+                          aria-hidden
+                          className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
+                        />
+                      </summary>
+                      <div className="px-3 pb-3 text-[15px] text-ink-muted">
+                        <p>{box.body}</p>
+                        <p className="mt-2 text-sm">
+                          <span className="font-semibold text-ink">
+                            Used by:
+                          </span>{' '}
+                          {box.who.length === roles.length
+                            ? 'everybody'
+                            : box.who.join(', ')}
+                        </p>
+                        {box.href && (
+                          <Link
+                            href={box.href}
+                            className="mt-1 inline-flex min-h-9 items-center font-semibold text-blazer underline decoration-khaki decoration-2 underline-offset-4"
+                          >
+                            Read more
+                            <span className="sr-only"> about {box.name}</span>
+                          </Link>
+                        )}
+                      </div>
+                    </details>
                   </li>
                 );
               })}
